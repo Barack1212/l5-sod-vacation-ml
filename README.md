@@ -1,1 +1,1 @@
-THIS IS MACHINE LEARNING PROJECT THE FIRST MADE REPOSTORY AND THIS IS PROJECT CREATION AND PROJECT SETUP FOR FIST TIME I WILL BE RECORDING DAY BY DAY AS I WORK
+machine learning project for predicting student exam outcomes (`Pass` / `Fail`) from attendance, study,performance, assignment completion, and level.
