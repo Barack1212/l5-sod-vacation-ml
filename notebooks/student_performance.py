@@ -1,4 +1,5 @@
 import pandas as pd
+import matplotlib.pyplot as plt
 
 df = pd.read_csv("../data/students.csv")
 
@@ -71,3 +72,37 @@ print("\nFirst rows:")
 print(df.head())
 print("\nSummary:")
 print(df.describe())
+
+counts = df["result"].value_counts().sort_index()
+plt.bar(["Fail", "Pass"], [counts[0], counts[1]], color=["indianred", "seagreen"])
+plt.title("Pass vs Fail")
+plt.xlabel("Result")
+plt.ylabel("Students")
+plt.tight_layout()
+plt.savefig("../screenshots/pass_fail.png")
+plt.close()
+
+plt.hist(df["attendance_rate"], bins=10, edgecolor="black")
+plt.title("Attendance Rate")
+plt.xlabel("Attendance (%)")
+plt.ylabel("Students")
+plt.tight_layout()
+plt.savefig("../screenshots/attendance_hist.png")
+plt.close()
+
+att_group = pd.cut(
+    df["attendance_rate"],
+    bins=[0, 60, 75, 90, 101],
+    right=False,
+    labels=["<60", "60-74", "75-89", "90+"],
+)
+grouped = pd.crosstab(att_group, df["result"])
+grouped.columns = ["Fail", "Pass"]
+grouped.plot(kind="bar", color=["indianred", "seagreen"])
+plt.title("Attendance vs Result")
+plt.xlabel("Attendance (%)")
+plt.ylabel("Students")
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.savefig("../screenshots/attendance_vs_result.png")
+plt.close()
