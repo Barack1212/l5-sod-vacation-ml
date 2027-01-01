@@ -106,3 +106,32 @@ plt.xticks(rotation=0)
 plt.tight_layout()
 plt.savefig("../screenshots/attendance_vs_result.png")
 plt.close()
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+# separate features from the target column
+X = df.drop(columns=["result"])
+y = df["result"]
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+print("\n--- Model Development ---")
+print("Model: LogisticRegression (with StandardScaler)")
+print("Split: 80/20, test_size=0.2, random_state=42")
+print("Parameters: max_iter=1000, random_state=42")
+print("Train rows:", len(X_train), "Test rows:", len(X_test))
+
+# scale first because attendance is 0-100 and assignments are 0-10
+model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000, random_state=42))
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+print("\nPredictions:", predictions.tolist())
+print("Actual:     ", y_test.tolist())
+print("Accuracy:", round(accuracy_score(y_test, predictions) * 100, 2), "%")
+print("Confusion matrix:")
+print(confusion_matrix(y_test, predictions))
